@@ -78,3 +78,184 @@ dialog button{position:absolute;inset:8px 8px auto auto;color:white;background:#
  .full h1,[dir=rtl] .full h1{font-size:42px}
  .rail{padding:12px 0}
 }
+
+/* Orchid presentation */
+@view-transition{navigation:auto}
+@keyframes veil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes settle{to{transform:scale(.965);filter:brightness(.7)}}
+@keyframes emerge{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes lift{from{transform:translateY(110%)}to{transform:none}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes turn{to{rotate:360deg}}
+@keyframes floatIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes breathe{from{transform:scale(1.09)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:settle .48s ease both}
+ ::view-transition-new(root){animation:veil .58s cubic-bezier(.72,0,.2,1) both;mix-blend-mode:normal}
+}
+.cover{--ease:cubic-bezier(.18,.76,.22,1);overflow:clip}
+.cover.full{min-height:100svh;background:#10291f}
+.cover .back{transition:opacity 1.25s ease;translate:0 var(--drift,0px)}
+.cover .back.show{animation:breathe 9s ease-out both}
+.cover.full:after{background:linear-gradient(90deg,#061910db 0%,#081b12a1 36%,#0c21162e 78%),linear-gradient(#08180f85,transparent 36%,#07170f99 85%,#05150ecc)}
+.cover header{animation:emerge .68s var(--ease) both}
+.cover .eyebrow{animation:emerge .7s .08s var(--ease) both}
+.cover .eyebrow i{animation:sweep .9s .25s var(--ease) both}
+.cover:not(.full) h1,.full .intro>p,.full .actions,.rail{animation:emerge .85s .25s var(--ease) both}
+.full .intro{position:relative;padding-block:clamp(50px,8vh,110px)}
+.full .actions{animation-delay:.44s}
+.full h1{letter-spacing:-.055em;line-height:1.06}
+.full h1>span{display:block;overflow:clip;padding-bottom:.12em;margin-bottom:-.12em}
+.full h1>span>span{display:block;animation:lift .93s .08s var(--ease) both}
+.full h1>span:nth-child(2)>span{animation-delay:.22s;color:var(--lime)}
+[dir=ltr] .full h1>span:nth-child(2)>span{font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.04em;padding-inline:.03em}
+[dir=rtl] .full h1{letter-spacing:0;line-height:1.32}
+[dir=rtl] .full h1>span{padding-block:.14em;margin-block:-.14em}
+.full .intro>p{max-width:min(550px,58%)}
+.arch{position:absolute;inset-inline-end:3%;top:50%;translate:0 -50%;width:min(22vw,33vh);aspect-ratio:.72;padding:0;animation:floatIn 1s .35s var(--ease) both;isolation:isolate}
+.arch:before,.arch:after,.frame{position:absolute;inset:0;border-radius:50% 50% 6px 6px / 36% 36% 6px 6px}
+.arch:before,.arch:after{content:"";border:1px solid #e4efbc9c;inset:-11px;transition:transform .75s var(--ease)}
+.arch:after{transform:rotate(8deg);opacity:.6}
+[dir=rtl] .arch:after{transform:rotate(-8deg)}
+.arch:hover:after{transform:rotate(0)}
+.frame{overflow:hidden;box-shadow:0 25px 55px #06160c55}
+.frame img{width:100%;height:100%;object-fit:cover;transition:scale 1s var(--ease)}
+.arch:hover{opacity:1}
+.arch:hover img{scale:1.09}
+.orbit{display:grid;place-items:center;position:absolute;inset-inline-start:-16%;bottom:7%;width:39%;aspect-ratio:1;border-radius:50%;background:var(--lime);color:#113724;direction:ltr}
+[dir=rtl] .orbit{left:auto;right:-16%}
+.orbit svg{position:absolute;width:100%;fill:currentColor;font:700 10px M;animation:turn 26s linear infinite}
+.orbit b{font:400 clamp(22px,3vw,48px) M;transition:rotate .45s}
+.arch:hover b{rotate:45deg}
+.full:has(#pause:focus-visible) .orbit svg,.full:has(.line i:not(.playing)) .orbit svg{animation-play-state:paused}
+.controls[hidden]{display:none}
+.controls #pause{font-size:14px;margin-left:6px}
+.controls .line i.playing{width:100%!important;transform-origin:left;animation:sweep 8s linear both}
+.rail{border-top:1px solid #ffffff38;animation-delay:.54s}
+.controls button,.cover .btn,main .btn,.service,.grid a h3 span,nav a{transition:background-color .35s,color .35s,transform .45s,opacity .35s}
+.cover button:not(.arch):hover,.cover .btn:hover,main .btn:hover{background:white;color:#173422;opacity:1}
+.cover .btn:hover,main .btn:hover{transform:translateY(-3px)}
+.cover nav a:hover{color:var(--lime);transform:translateY(-2px);opacity:1}
+.cover nav.open{animation:veil .42s var(--ease) both}
+.cover:has(nav.open){overflow:visible}
+.cover:has(nav.open) .back{translate:0;animation:none}
+.grid a:hover{opacity:1}
+.grid a:hover h3 span{transform:rotate(45deg)}
+.service:hover,.service:focus{color:#49703a;opacity:1;transform:translateY(-3px)}
+.service small{letter-spacing:.12em}
+.block.selected{background:#102d21;color:#f7f8f0;margin-inline:calc(-1 * var(--pad));padding:6vw var(--pad)}
+.block.selected .heading{margin-bottom:2vw}
+.block.selected .heading a,.block.selected h3 span{color:var(--lime)}
+.block.selected .crop{border-radius:4px}
+.block.selected .crop img{transition:transform 1s cubic-bezier(.2,.65,.2,1)}
+.block.selected .crop:hover img{transform:scale(1.08)}
+@media(min-width:900px){
+ .block.selected .grid{grid-template-columns:1.3fr 1fr 1fr;gap:2.6vw}
+ .block.selected .grid>a:nth-child(2){margin-top:5vw}
+ .block.selected img,.block.selected .unpictured{aspect-ratio:.9}
+ .block.selected .grid>a:first-child img{aspect-ratio:1}
+ .block.selected h3{font-size:clamp(17px,1.6vw,28px)}
+ .full h1{max-width:69%;font-size:clamp(56px,7vw,124px)}
+ .block.about img{border-start-start-radius:35%}
+}
+@media(max-width:899px){
+ .arch{display:none}
+ .full .intro>p{max-width:540px}
+ .block.selected{padding-block:48px}
+ .full .intro{padding-block:50px}
+}
+@media(max-width:740px){
+ .full .intro{padding-block:48px}
+ .cover.full:after{background:linear-gradient(0deg,#05160fe6,#0b2416a6 48%,#081c1126 82%,#081c118a)}
+ .full .intro{margin:auto 0 0}
+ .full .intro>p{font-size:16px;max-width:380px}
+ .rail{padding:20px 0 26px}
+ .controls{gap:9px}
+ .controls .line{width:clamp(44px,18vw,80px)}
+ .controls strong{margin-left:3px}
+ .controls #pause{margin:0}
+ .controls button{flex:none}
+ .actions .plain{padding-block:10px}
+ .cover nav.open{z-index:5}
+}
+@media(max-width:360px){.controls{gap:6px}.controls .line{width:48px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .cover .back{translate:none}
+}
+body:not(.gate) .intro p{text-wrap:pretty}
+@media(min-width:600px) and (max-width:899px){
+ .block.selected .grid>a:first-child{grid-column:1/-1}
+ .block.selected .grid>a:first-child img{aspect-ratio:2}
+}
+@media(hover:hover) and (pointer:fine){
+ .grid .crop{position:relative}
+ .grid .crop:after{content:"↗";position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:60px;height:60px;font:500 28px M;display:grid;place-items:center;color:#143421;background:var(--lime);border-radius:50%;transform:scale(.5) rotate(-35deg);opacity:0;transition:transform .4s,opacity .4s}
+ [dir=rtl] .grid .crop:after{content:"↖"}
+ .grid a:is(:hover,:focus-visible) .crop:after{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .gate form{animation:emerge .7s ease-out both}
+}
+
+/* Interactive garden study */
+.studio,.concept,.model .arch,.model .back,.model .controls,.model .rail>a{display:none}
+.full.model{background:radial-gradient(ellipse 48% 63% at 73% 48%,#50614a 0%,#263f34 46%,transparent 93%),#102a23;color:#fbf6e6;--lime:#ddeb9e}
+[dir=rtl] .full.model{background:radial-gradient(ellipse 48% 63% at 27% 48%,#50614a 0%,#263f34 46%,transparent 93%),#102a23}
+.cover.full.model:after{background:radial-gradient(ellipse at 72% 52%,#273654,#0a1a25 68%);opacity:0;transition:opacity .65s}
+.cover.full.model.dusk:after{opacity:1}
+.model .concept{display:block;color:#dee4cb;font-size:14px}
+[dir=ltr] .concept{font-size:11px;letter-spacing:.17em}
+.model .intro{position:static;width:43%;padding-block:48px}
+.model .intro p{max-width:425px;font-size:clamp(16px,1.3vw,21px)}
+.full.model h1{font-size:clamp(46px,5.35vw,104px);max-width:none;line-height:1.1}
+[dir=rtl] .full.model h1{font-size:clamp(44px,5.58vw,108px);line-height:1.4}
+.model .studio{display:flex;position:absolute;inset-inline-end:1.6%;width:53%;top:50%;translate:0 -50%;height:min(51vw,calc(100% - 212px));min-height:380px;flex-direction:column;animation:floatIn .85s var(--ease) both}
+.studio canvas{position:relative;display:block;width:100%;flex:1;height:0;min-height:0;touch-action:pan-y;cursor:grab;z-index:1}
+.studio canvas:active{cursor:grabbing}
+.studio:before{content:"";position:absolute;inset:57% 9% 6%;background:radial-gradient(ellipse,#000b 5%,transparent 68%);filter:blur(9px)}
+.studioBar{display:flex;align-items:center;justify-content:center;gap:14px;direction:ltr;font-size:14px}
+.studioBar button,.viewSwitch{border:1px solid #ffffff57;border-radius:30px;color:#f4f5de;height:44px;min-width:44px;line-height:1.15}
+.studioBar button{font-size:20px}
+.studioBar .lighting,.viewSwitch{padding-inline:20px;font-size:15px}
+.studioBar .lighting{margin-left:10px}
+.full .rail{position:relative;z-index:1;padding-block:18px;gap:12px}
+.viewSwitch{font-weight:650}
+@media(min-width:901px) and (max-width:1150px){
+ .model .actions{gap:16px;font-size:14px}
+ .model .actions .btn{padding-inline:16px;gap:8px}
+ .full.model h1{font-size:5.2vw}
+}
+@media(max-width:900px){
+ .full.model,[dir=rtl] .full.model{background:radial-gradient(ellipse 78% 41% at 50% 65%,#485942 0%,transparent 90%),#102a23}
+ .full.model .intro{width:100%;padding:32px 0 16px;display:flex;flex-direction:column;align-items:center;margin:auto 0;text-align:center}
+ .full.model h1,[dir=rtl] .full.model h1{font-size:clamp(39px,7.8vw,60px);margin:10px 0 0}
+ .model .intro p{margin:14px 0 16px;max-width:470px;font-size:16px}
+ .model .studio{position:relative;inset:auto;translate:none;width:min(98vw,640px);height:min(88vw,510px);min-height:260px;margin-top:8px}
+ .model .actions{justify-content:center}
+ .model .rail{flex-wrap:wrap;justify-content:space-between}
+ .full:not(.model) .rail{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:570px){
+ .full.model .intro{padding-top:26px}
+ .full.model h1,[dir=rtl] .full.model h1{font-size:clamp(34px,10vw,52px)}
+ .model .intro p{font-size:15px;margin:10px 0 12px;text-wrap:balance}
+ .studioBar{font-size:13px;gap:9px}
+ .studioBar .lighting,.viewSwitch{padding-inline:12px;font-size:13px}
+ .studioBar .lighting{margin-left:0}
+ .model .concept,[dir=ltr] .model .concept{font-size:11px;letter-spacing:0;max-width:48%}
+ .full .rail{padding-block:12px}
+ .model .eyebrow{font-size:11px}
+}
+
+.studio:before{pointer-events:none}
+.studioBar{position:relative;z-index:2}
+.full .studioBar button:focus-visible,.viewSwitch:focus-visible,.studio canvas:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media(max-width:900px){.full.model .intro{position:relative}.model .studio{flex:none}}
+@media(max-width:400px){.model .actions{gap:8px;font-size:13px}.model .actions .btn{padding:11px 13px}}
+@media(min-width:901px){[dir=ltr] .full.model h1{font-size:min(4.63vw,102px);letter-spacing:-.06em}}
+@media(max-width:900px){
+ .model .studio{width:min(100%,640px)}
+ .full.model .intro{width:calc(100% + 8vw);margin-inline:-4vw;max-width:none}
+ .full.model .intro>p,.full.model .intro>h1{max-width:88vw}
+}
